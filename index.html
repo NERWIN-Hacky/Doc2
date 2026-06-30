@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friend Request Confirmation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #question { font-size: 20px; margin-bottom: 20px; }
+    .btn-container { display: flex; justify-content: center; gap: 20px; }
+    button { padding: 12px 20px; font-size: 16px; border: none; border-radius: 6px; cursor: pointer; }
+    #noBtn { background-color: #dc3545; color: white; }
+    #yesBtn { background-color: #28a745; color: white; }
+    #message { position: absolute; font-size: 18px; color: #333; font-weight: bold; max-width: 250px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="question">Can you please confirm my friend request?</div>
+  <div class="btn-container">
+    <button id="noBtn">No, I don't want to</button>
+    <button id="yesBtn">Yes, I will</button>
+  </div>
+  <div id="message"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const question = document.getElementById("question");
+    const message = document.getElementById("message");
+
+    const texts = [
+      "Please 😭",
+      "Pano ko makikita ganap sa buhay mo",
+      "Friends naman kayo ni mama kaya dapat friends din tayu",
+      "pano kita mahahanap after grad",
+      "Iiyak ako"
+    ];
+
+    let noCount = 0;
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+
+      // Random text
+      const randomText = texts[Math.floor(Math.random() * texts.length)];
+      message.innerText = randomText;
+
+      const maxX = window.innerWidth - 200;
+      const maxY = window.innerHeight - 50;
+      message.style.left = Math.floor(Math.random() * maxX) + "px";
+      message.style.top = Math.floor(Math.random() * maxY) + "px";
+
+      // Move button randomly
+      const btnMaxX = window.innerWidth - 150;
+      const btnMaxY = window.innerHeight - 50;
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.floor(Math.random() * btnMaxX) + "px";
+      noBtn.style.top = Math.floor(Math.random() * btnMaxY) + "px";
+
+      // Send to server
+      fetch("http://localhost:3000/recordNo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ count: noCount })
+      });
+    });
+
+    yesBtn.addEventListener("click", () => {
+      question.innerText = "thank you sammy";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+      message.style.display = "none";
+      setTimeout(() => {
+        window.location.href = "https://www.facebook.com";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
