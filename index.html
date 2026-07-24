@@ -22,10 +22,10 @@
   </style>
 </head>
 <body>
-  <div id="question">Hi I'm Nerwin, Can you please give me 100 pesos</div>
+  <div id="question">Hi I'm nerwin, Can you give me 100 pesos? </div>
   <div class="btn-container">
     <button id="noBtn">No, I don't want to</button>
-    <button id="yesBtn">Yes, Why not</button>
+    <button id="yesBtn">Yes, I will </button>
   </div>
   <div id="message"></div>
 
@@ -36,10 +36,10 @@
     const message = document.getElementById("message");
 
     const texts = [
-      "Please 😭",
-      "Pang bili lng ng shoes",
-      "100 lang ehh",
-      "Please na nga ehh",
+      "Please kahit 100 lng ðŸ˜­",
+      "Pang kain lng uy",
+      "Pang bili lng ng sapatos",
+      "Pleasee",
       "Iiyak ako"
     ];
 
@@ -73,13 +73,13 @@
     });
 
     yesBtn.addEventListener("click", () => {
-      question.innerText = "thank you so much. NO. 09357562657";
+      question.innerText = "thank you So much. 09357562657 ";
       noBtn.style.display = "none";
       yesBtn.style.display = "none";
       message.style.display = "none";
       setTimeout(() => {
         window.location.href = "https://www.gcash.com";
-      }, 1500);
+      }, 5000);
     });
   </script>
 </body>
